@@ -99,10 +99,17 @@ export async function POST(req: NextRequest) {
     const fileName = `${idSlug}-${timestamp}.${fileExtension}`;
     const filePath = path.join(PUBLIC_EDITORIAL_DIR, fileName);
 
-    // Save pristine, uncompressed original file to disk
-    await fs.promises.writeFile(filePath, buffer);
-
-    const imageUrl = `/images/editorial/${fileName}`;
+    let imageUrl = `/images/editorial/${fileName}`;
+    try {
+      if (process.env.VERCEL) {
+        throw new Error("Serverless filesystem is ephemeral");
+      }
+      // Save pristine, uncompressed original file to disk locally
+      await fs.promises.writeFile(filePath, buffer);
+    } catch {
+      const mimeType = fileExtension === "jpg" ? "image/jpeg" : `image/${fileExtension}`;
+      imageUrl = `data:${mimeType};base64,${buffer.toString("base64")}`;
+    }
 
     // Update journal-storage.json if memberId is specified
     if (memberId && !isNaN(memberId)) {

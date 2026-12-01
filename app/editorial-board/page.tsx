@@ -52,7 +52,7 @@ export default function EditorialBoardPage() {
                   <div className="flex flex-col sm:flex-row items-center sm:items-start gap-4 sm:gap-6">
                     {/* Member Photo Avatar - Blur-free, centered edge-to-edge in circle */}
                     <div className="shrink-0">
-                      <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-full border-2 border-purple-200 bg-white shadow-xs flex items-center justify-center overflow-hidden">
+                      <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-full border-2 border-purple-200 bg-white shadow-xs flex items-center justify-center overflow-hidden">
                         {member.photoData || member.photoUrl ? (
                           <img
                             src={member.photoData || member.photoUrl}
