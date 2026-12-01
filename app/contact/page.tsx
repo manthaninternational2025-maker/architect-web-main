@@ -5,11 +5,15 @@ import { useJournalData } from "@/context/JournalDataContext";
 import { Sidebar } from "@/components/layout/Sidebar";
 
 export default function ContactPage() {
-  const { settings } = useJournalData();
+  const { settings, contact } = useJournalData();
 
   const publisher = settings?.publisher || "Impulse Research Work";
   const website = settings?.website || "https://manthanjournal.com";
   const email = settings?.email || "manthaninternational2025@gmail.com";
+  const rawAddress =
+    contact?.officeAddress ||
+    settings?.address ||
+    "Happy Monga House, 33 and Satpal Wali Gali, Kalanwali, District Sirsa, Haryana – 125201, India";
 
   return (
     <div className="w-full">
@@ -27,10 +31,15 @@ export default function ContactPage() {
               <p className="italic font-medium">
                 {publisher},
               </p>
-              <p>GT Karnal Road, Dilkhush Bagh Village</p>
-              <p>Ashok Vihar, New Delhi</p>
-              <p>Delhi, India</p>
-              <p>Pin Code: 110033</p>
+              {rawAddress.includes("Happy Monga House") ? (
+                <>
+                  <p>Happy Monga House, 33 and Satpal Wali Gali</p>
+                  <p>Kalanwali, District Sirsa</p>
+                  <p>Haryana – 125201, India</p>
+                </>
+              ) : (
+                <p className="whitespace-pre-line">{rawAddress}</p>
+              )}
             </div>
 
             {/* Web Address */}

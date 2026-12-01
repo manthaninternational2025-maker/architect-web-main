@@ -245,7 +245,7 @@ const initialSettings: JournalSettings = {
   email: "manthaninternational2025@gmail.com",
   mobileNo: "+91 8527231973",
   website: "https://manthanjournal.com",
-  address: "GT Karnal Road, Dilkhush Bagh Village, Ashok Vihar, New Delhi, Delhi 110033",
+  address: "Happy Monga House, 33 and Satpal Wali Gali, Kalanwali, District Sirsa, Haryana – 125201, India",
   plagiarismTool: "PlagiarismCheckerX / Turnitin / Drillbit",
   impactFactor: "xxxx*",
 };
@@ -625,8 +625,8 @@ export function JournalDataProvider({ children }: { children: React.ReactNode })
       if (s) {
         try {
           const parsed = JSON.parse(s);
-          if (!parsed.address || parsed.address.includes("New Delhi & NCR")) {
-            parsed.address = "GT Karnal Road, Dilkhush Bagh Village, Ashok Vihar, New Delhi, Delhi 110033";
+          if (!parsed.address || parsed.address.includes("New Delhi & NCR") || parsed.address.includes("Dilkhush Bagh")) {
+            parsed.address = "Happy Monga House, 33 and Satpal Wali Gali, Kalanwali, District Sirsa, Haryana – 125201, India";
           }
           if (!parsed.subject || parsed.subject.includes("Economics, Political Science")) {
             parsed.subject = "Social Sciences";
@@ -635,6 +635,7 @@ export function JournalDataProvider({ children }: { children: React.ReactNode })
             parsed.impactFactor = "xxxx*";
           }
           setSettings(parsed);
+          try { localStorage.setItem(K_SETTINGS, JSON.stringify(parsed)); } catch {}
         } catch {
           setSettings(JSON.parse(s));
         }
@@ -723,10 +724,11 @@ export function JournalDataProvider({ children }: { children: React.ReactNode })
       if (c) {
         try {
           const parsed = JSON.parse(c);
-          if (!parsed.officeAddress || parsed.officeAddress.includes("New Delhi & NCR")) {
-            parsed.officeAddress = "GT Karnal Road, Dilkhush Bagh Village, Ashok Vihar, New Delhi, Delhi 110033";
+          if (!parsed.officeAddress || parsed.officeAddress.includes("New Delhi & NCR") || parsed.officeAddress.includes("Dilkhush Bagh")) {
+            parsed.officeAddress = "Happy Monga House, 33 and Satpal Wali Gali, Kalanwali, District Sirsa, Haryana – 125201, India";
           }
           setContact(parsed);
+          try { localStorage.setItem(K_CONTACT, JSON.stringify(parsed)); } catch {}
         } catch {
           setContact(JSON.parse(c));
         }
@@ -794,6 +796,8 @@ export function JournalDataProvider({ children }: { children: React.ReactNode })
               if (is) try { fullPayload.issues = JSON.parse(is); } catch {}
               const mem = localStorage.getItem(K_MEMBERS);
               if (mem) try { fullPayload.members = JSON.parse(mem); } catch {}
+              const con = localStorage.getItem(K_CONTACT);
+              if (con) try { fullPayload.contact = JSON.parse(con); } catch {}
               const sb = localStorage.getItem(K_SIDEBAR);
               if (sb) try { fullPayload.sidebarConfig = JSON.parse(sb); } catch {}
 
@@ -829,6 +833,9 @@ export function JournalDataProvider({ children }: { children: React.ReactNode })
 
             if (d.settings) {
               const sanitizedSettings = { ...d.settings };
+              if (!sanitizedSettings.address || sanitizedSettings.address.includes("New Delhi & NCR") || sanitizedSettings.address.includes("Dilkhush Bagh")) {
+                sanitizedSettings.address = "Happy Monga House, 33 and Satpal Wali Gali, Kalanwali, District Sirsa, Haryana – 125201, India";
+              }
               if (!sanitizedSettings.subject || sanitizedSettings.subject.includes("Economics, Political Science")) {
                 sanitizedSettings.subject = "Social Sciences";
               }
@@ -884,8 +891,12 @@ export function JournalDataProvider({ children }: { children: React.ReactNode })
               try { localStorage.setItem(K_ETHICS, JSON.stringify(d.ethics)); } catch {}
             }
             if (d.contact) {
-              setContact(d.contact);
-              try { localStorage.setItem(K_CONTACT, JSON.stringify(d.contact)); } catch {}
+              const sanitizedContact = { ...d.contact };
+              if (!sanitizedContact.officeAddress || sanitizedContact.officeAddress.includes("New Delhi & NCR") || sanitizedContact.officeAddress.includes("Dilkhush Bagh")) {
+                sanitizedContact.officeAddress = "Happy Monga House, 33 and Satpal Wali Gali, Kalanwali, District Sirsa, Haryana – 125201, India";
+              }
+              setContact(sanitizedContact);
+              try { localStorage.setItem(K_CONTACT, JSON.stringify(sanitizedContact)); } catch {}
             }
             if (d.sidebarConfig) {
               const sanitizedSidebar = { ...d.sidebarConfig };
