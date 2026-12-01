@@ -446,6 +446,16 @@ const initialMembers: EditorialMember[] = [
     specialization: "Business, Economics & Organisation Sciences",
     photoUrl: "/images/editorial/dr-dang-thai-binh.png",
   },
+  {
+    id: 11,
+    name: "Prof. Patrick Muthengi Maluki (EBS)",
+    role: "Editorial Board Member",
+    designation: "Associate Professor & Director",
+    affiliation: "Institute of Diplomacy and International Studies, University of Nairobi, Kenya",
+    email: "patrick.maluki@uonbi.ac.ke",
+    specialization: "Diplomacy, Peace & Conflict Studies",
+    photoUrl: "/images/editorial/prof-patrick-maluki.png",
+  },
 ];
 
 const initialInstructions: AuthorInstructionsData = {
@@ -558,6 +568,7 @@ const normalizeEditorialMember = (item: EditorialMember): EditorialMember => {
     else if (nameLower.includes("saurabh")) photoUrl = "/images/editorial/dr-kumar-saurabh.png";
     else if (nameLower.includes("akbota") || nameLower.includes("zholdasbekova")) photoUrl = "/images/editorial/prof-akbota-zholdasbekova.png";
     else if (nameLower.includes("dang") || nameLower.includes("thai binh")) photoUrl = "/images/editorial/dr-dang-thai-binh.png";
+    else if (nameLower.includes("patrick") || nameLower.includes("maluki")) photoUrl = "/images/editorial/prof-patrick-maluki.png";
   }
 
   return {
@@ -568,18 +579,19 @@ const normalizeEditorialMember = (item: EditorialMember): EditorialMember => {
   };
 };
 
-const K_MEMBERS_MIGRATION_V2 = "manthan_migrated_v20261201_members";
+const K_MEMBERS_MIGRATION_V2 = "manthan_migrated_v20261201_members_v3";
 
 function mergeNewBoardMembersOnce(list: EditorialMember[]): EditorialMember[] {
-  const newEntries = initialMembers.filter((m) => m.id === 9 || m.id === 10);
+  const newEntries = initialMembers.filter((m) => m.id >= 9);
   let result = [...list];
   let maxId = result.reduce((acc, m) => Math.max(acc, m.id || 0), 0);
 
   for (const entry of newEntries) {
+    const nameKey = entry.id === 9 ? "akbota" : entry.id === 10 ? "dang thai binh" : "maluki";
     const exists = result.some(
       (existing) =>
         (existing.email && entry.email && existing.email.toLowerCase() === entry.email.toLowerCase()) ||
-        (existing.name && existing.name.toLowerCase().includes(entry.id === 9 ? "akbota" : "dang thai binh"))
+        (existing.name && existing.name.toLowerCase().includes(nameKey))
     );
     if (!exists) {
       maxId += 1;

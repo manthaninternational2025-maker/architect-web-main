@@ -209,6 +209,16 @@
       "email": "dangthaibinh1985@gmail.com",
       "specialization": "Business, Economics & Organisation Sciences",
       "photoUrl": "/images/editorial/dr-dang-thai-binh.png"
+    },
+    {
+      "id": 11,
+      "name": "Prof. Patrick Muthengi Maluki (EBS)",
+      "role": "Editorial Board Member",
+      "designation": "Associate Professor & Director",
+      "affiliation": "Institute of Diplomacy and International Studies, University of Nairobi, Kenya",
+      "email": "patrick.maluki@uonbi.ac.ke",
+      "specialization": "Diplomacy, Peace & Conflict Studies",
+      "photoUrl": "/images/editorial/prof-patrick-maluki.png"
     }
   ],
   "instructions": {
