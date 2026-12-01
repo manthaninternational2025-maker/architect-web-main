@@ -189,6 +189,26 @@
       "specialization": "History",
       "photoUrl": "/images/editorial/dr-kumar-saurabh.png",
       "websiteUrl": "https://www.mirandahouse.ac.in"
+    },
+    {
+      "id": 9,
+      "name": "Prof. Akbota Zholdasbekova",
+      "role": "Editorial Board Member",
+      "designation": "Professor",
+      "affiliation": "Department of Regional Studies, L.N. Gumilyov Eurasian National University, Kazakhstan",
+      "email": "eic.astana@gmail.com",
+      "specialization": "International Relations & Regional Studies",
+      "photoUrl": "/images/editorial/prof-akbota-zholdasbekova.png"
+    },
+    {
+      "id": 10,
+      "name": "Dr. Dang Thai Binh",
+      "role": "Editorial Board Member",
+      "designation": "Head of Training Department",
+      "affiliation": "Training Department, Thai Binh University, Vietnam",
+      "email": "dangthaibinh1985@gmail.com",
+      "specialization": "Business, Economics & Organisation Sciences",
+      "photoUrl": "/images/editorial/dr-dang-thai-binh.png"
     }
   ],
   "instructions": {

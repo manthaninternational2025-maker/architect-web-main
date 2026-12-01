@@ -426,6 +426,26 @@ const initialMembers: EditorialMember[] = [
     photoUrl: "/images/editorial/dr-kumar-saurabh.png",
     websiteUrl: "https://www.mirandahouse.ac.in",
   },
+  {
+    id: 9,
+    name: "Prof. Akbota Zholdasbekova",
+    role: "Editorial Board Member",
+    designation: "Professor",
+    affiliation: "Department of Regional Studies, L.N. Gumilyov Eurasian National University, Kazakhstan",
+    email: "eic.astana@gmail.com",
+    specialization: "International Relations & Regional Studies",
+    photoUrl: "/images/editorial/prof-akbota-zholdasbekova.png",
+  },
+  {
+    id: 10,
+    name: "Dr. Dang Thai Binh",
+    role: "Editorial Board Member",
+    designation: "Head of Training Department",
+    affiliation: "Training Department, Thai Binh University, Vietnam",
+    email: "dangthaibinh1985@gmail.com",
+    specialization: "Business, Economics & Organisation Sciences",
+    photoUrl: "/images/editorial/dr-dang-thai-binh.png",
+  },
 ];
 
 const initialInstructions: AuthorInstructionsData = {
@@ -536,6 +556,8 @@ const normalizeEditorialMember = (item: EditorialMember): EditorialMember => {
     else if (nameLower.includes("sudipto")) photoUrl = "/images/editorial/dr-sudipto-mitra.png";
     else if (nameLower.includes("anisha")) photoUrl = "/images/editorial/dr-anisha-kaul.png";
     else if (nameLower.includes("saurabh")) photoUrl = "/images/editorial/dr-kumar-saurabh.png";
+    else if (nameLower.includes("akbota") || nameLower.includes("zholdasbekova")) photoUrl = "/images/editorial/prof-akbota-zholdasbekova.png";
+    else if (nameLower.includes("dang") || nameLower.includes("thai binh")) photoUrl = "/images/editorial/dr-dang-thai-binh.png";
   }
 
   return {
@@ -545,6 +567,27 @@ const normalizeEditorialMember = (item: EditorialMember): EditorialMember => {
     websiteUrl,
   };
 };
+
+const K_MEMBERS_MIGRATION_V2 = "manthan_migrated_v20261201_members";
+
+function mergeNewBoardMembersOnce(list: EditorialMember[]): EditorialMember[] {
+  const newEntries = initialMembers.filter((m) => m.id === 9 || m.id === 10);
+  let result = [...list];
+  let maxId = result.reduce((acc, m) => Math.max(acc, m.id || 0), 0);
+
+  for (const entry of newEntries) {
+    const exists = result.some(
+      (existing) =>
+        (existing.email && entry.email && existing.email.toLowerCase() === entry.email.toLowerCase()) ||
+        (existing.name && existing.name.toLowerCase().includes(entry.id === 9 ? "akbota" : "dang thai binh"))
+    );
+    if (!exists) {
+      maxId += 1;
+      result.push({ ...entry, id: maxId });
+    }
+  }
+  return result;
+}
 
 export function JournalDataProvider({ children }: { children: React.ReactNode }) {
   const [settings, setSettings] = useState<JournalSettings>(initialSettings);
@@ -577,6 +620,7 @@ export function JournalDataProvider({ children }: { children: React.ReactNode })
   // Load saved state from localStorage on mount & synchronize with server
   useEffect(() => {
     try {
+      const needsMemberMigration = !localStorage.getItem(K_MEMBERS_MIGRATION_V2);
       const s = localStorage.getItem(K_SETTINGS);
       if (s) {
         try {
@@ -655,7 +699,10 @@ export function JournalDataProvider({ children }: { children: React.ReactNode })
         try {
           const parsed = JSON.parse(m);
           if (Array.isArray(parsed) && parsed.length > 0) {
-            const normalized = parsed.map(normalizeEditorialMember);
+            let normalized = parsed.map(normalizeEditorialMember);
+            if (needsMemberMigration) {
+              normalized = mergeNewBoardMembersOnce(normalized);
+            }
             setMembers(normalized);
             try { localStorage.setItem(K_MEMBERS, JSON.stringify(normalized)); } catch {}
           }
@@ -755,6 +802,9 @@ export function JournalDataProvider({ children }: { children: React.ReactNode })
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify(fullPayload),
               }).catch(() => {});
+              if (needsMemberMigration) {
+                try { localStorage.setItem(K_MEMBERS_MIGRATION_V2, "1"); } catch {}
+              }
               return;
             }
 
@@ -811,9 +861,19 @@ export function JournalDataProvider({ children }: { children: React.ReactNode })
               try { localStorage.setItem(K_ISSUES, JSON.stringify(sanitizedIssues)); } catch {}
             }
             if (d.members && Array.isArray(d.members)) {
-              const normalized = d.members.map(normalizeEditorialMember);
+              let normalized = d.members.map(normalizeEditorialMember);
+              if (needsMemberMigration) {
+                normalized = mergeNewBoardMembersOnce(normalized);
+              }
               setMembers(normalized);
-              try { localStorage.setItem(K_MEMBERS, JSON.stringify(normalized)); } catch {}
+              try {
+                localStorage.setItem(K_MEMBERS, JSON.stringify(normalized));
+                if (needsMemberMigration) {
+                  localStorage.setItem(K_MEMBERS_MIGRATION_V2, "1");
+                }
+              } catch {}
+            } else if (needsMemberMigration) {
+              try { localStorage.setItem(K_MEMBERS_MIGRATION_V2, "1"); } catch {}
             }
             if (d.instructions) {
               setInstructions(d.instructions);

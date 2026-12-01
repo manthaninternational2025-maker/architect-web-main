@@ -50,14 +50,14 @@ export default function EditorialBoardPage() {
                   className="bg-white border border-[#CCCCCC] p-5 sm:p-6 shadow-xs hover:border-[#700070] transition-colors"
                 >
                   <div className="flex flex-col sm:flex-row items-center sm:items-start gap-4 sm:gap-6">
-                    {/* Member Photo Avatar - Blur-free, properly aligned, no cropping */}
+                    {/* Member Photo Avatar - Blur-free, centered edge-to-edge in circle */}
                     <div className="shrink-0">
-                      <div className="w-24 h-24 sm:w-26 sm:h-26 rounded-full border-2 border-purple-200 bg-white p-0.5 shadow-xs flex items-center justify-center overflow-hidden">
+                      <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-full border-2 border-purple-200 bg-white shadow-xs flex items-center justify-center overflow-hidden">
                         {member.photoData || member.photoUrl ? (
                           <img
                             src={member.photoData || member.photoUrl}
                             alt={member.name}
-                            className="w-full h-full rounded-full object-cover object-top block select-none"
+                            className="w-full h-full rounded-full object-cover object-[50%_20%] block select-none"
                             loading="eager"
                             decoding="async"
                           />

@@ -2295,7 +2295,7 @@ export default function AdminPage() {
                           <img
                             src={m.photoData || m.photoUrl}
                             alt={m.name}
-                            className="w-12 h-12 rounded-full object-cover border-2 border-purple-200 shrink-0"
+                            className="w-12 h-12 rounded-full object-cover object-[50%_20%] border-2 border-purple-200 shrink-0"
                           />
                         ) : (
                           <div className="w-12 h-12 rounded-full bg-purple-100 text-[#700070] flex items-center justify-center font-bold text-sm shrink-0 border border-purple-200">
@@ -4633,7 +4633,7 @@ export default function AdminPage() {
                     <img
                       src={newMemberForm.photoData || newMemberForm.photoUrl}
                       alt="Preview"
-                      className="w-16 h-16 rounded-full object-cover border-2 border-[#700070] shadow-xs"
+                      className="w-16 h-16 rounded-full object-cover object-[50%_20%] border-2 border-[#700070] shadow-xs"
                     />
                   ) : (
                     <div className="w-16 h-16 rounded-full bg-purple-200/70 text-[#700070] flex flex-col items-center justify-center border-2 border-dashed border-purple-300">
@@ -4906,7 +4906,7 @@ export default function AdminPage() {
                     <img
                       src={editingMember.photoData || editingMember.photoUrl}
                       alt={editingMember.name}
-                      className="w-16 h-16 rounded-full object-cover border-2 border-[#700070] shadow-xs"
+                      className="w-16 h-16 rounded-full object-cover object-[50%_20%] border-2 border-[#700070] shadow-xs"
                     />
                   ) : (
                     <div className="w-16 h-16 rounded-full bg-purple-200/70 text-[#700070] flex flex-col items-center justify-center border-2 border-dashed border-purple-300">
