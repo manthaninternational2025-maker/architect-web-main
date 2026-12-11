@@ -278,54 +278,174 @@ const initialHomepage: HomepageData = {
 const initialArticlesList: ArticleItem[] = [
   {
     id: 1,
-    title: "Reinterpreting Tradition: Gan Yang's Intellectual Legacy and China's Contemporary Constitutional Discourse",
-    authors: "Ashish Giri Faculty in Sri Venkateswara College, University of Delhi",
+    title: "The Evolution of Family Structures in Contemporary Chinese Society: A Contemporary Analysis",
+    authors: "Mr. Mohit Singh, Research Scholar Department of Continuing Education & Extension, University of Delhi (DCEE, DU)",
     volume: "Volume 1",
     issue: "Issue 1",
     date: "November 2026",
     status: "Published",
-    doi: "10.5281/imjsi.2026.01.06",
-    abstract: "This study examines Gan Yang's intellectual contribution to contemporary Chinese political philosophy, analyzing the theoretical synthesis of Confucian tradition, socialist heritage, and constitutional modernity in shaping 21st-century Chinese governance debates.",
-    pages: "pp. 10-15",
+    doi: "10.5281/imjsi.2026.01.01",
+    abstract: "In this research explore the developmental features of today’s Chinese families, to be able to discern the patterns and relation of these changes. The quantitative data from this research comes from a cross section of national surveys while the qualitative data comes from interviews. Some of the research findings point to changes of size and composition, and values of families that are as a result of urbanization, economic liberalization, and changing culture. The research reveals the culture of a reduction in engaging norms while reporting advancements in the diversity of the family systems. Implication of the research has some important implications for future social policies as well as future cultural practices in relation to contemporary families and child rearing. The following facts, in sum, are enough to prove that the main structure of the traditional Chinese family, in the pure pattern, is not the so-called modern family originating in Western Europe. It is worth noting that undoubtedly one of the most noticeable features of a typical Chinese family is family line ancestorism. Ultimately, this research contributes to broader sociological discourse on family structures in transitioning societies, offering insights into the complex interplay of economic, cultural, and policy factors shaping familial relationships in modern China.",
+    pages: "pp. 1-4",
+    keywords: "Chinese family, family structure, social change, modern families, urbanization, one-child policy, intergenerational ties, marriage trends, gender roles, family evolution",
     category: "Social Sciences",
-    fileName: "Ashish Giri.pdf",
-    fileSize: "725 KB",
-    views: 420,
-    downloads: 32,
+    fileName: "Mr. Mohit Singh.pdf",
+    fileSize: "510 KB",
+    pdfUrl: "/articles/01-mr-mohit-singh.pdf",
+    views: 240,
+    downloads: 18,
   },
   {
     id: 2,
-    title: "Ethics and Governance in Ancient China: The Intellectual Legacies of Confucius, Laozi, and Han Feizi",
-    authors: "Anchal Gautam Research Scholar, Department of East Asian Studies, University of Delhi",
+    title: "Ethics and Governance in Ancient China: The Intellectual Legacies of Confucius, Laozi, Mozi, and Han Feizi",
+    authors: "Anchal Gautam, Research Scholar, Department of East Asian Studies, University of Delhi",
     volume: "Volume 1",
     issue: "Issue 1",
     date: "November 2026",
     status: "Published",
-    doi: "10.5281/imjsi.2026.01.05",
-    abstract: "A comparative philosophical inquiry into the governing paradigms of Confucianism, Daoism, and Legalism in Classical China, evaluating their moral, structural, and legal foundations and their lasting imprint on East Asian statecraft.",
+    doi: "10.5281/imjsi.2026.01.02",
+    abstract: "Ethics and governance structures of ancient China were formed through the intellectual traditions established by Confucius and Laozi together with Mozi and Han Feizi. The intellectual movement led to four distinct philosophical traditions that influenced the mechanism of governance and moral beliefs in ancient China. This research investigates their intellectual inheritances by examining the contrasts and supportive roles their ethical and governance approaches brought to traditional Chinese governmental thinking. This research investigates the principles of benevolence and hierarchical harmony in Confucianism in addition to the naturalistic and non-interventionist governance of Daoism and the utilitarian and egalitarian principles of Mohism and the authoritarian law-based system of Legalism. A comparative historical analysis studies both primary texts from the Analects, Dao De Jing, Mozi, and Han Feizi as well as secondary scholarly interpretations to derive its findings. The study demonstrates that Confucianism fostered leadership through moral authority, yet Daoism emphasized keeping public involvement to a minimum, while Mohism promoted equality under meritocracy along with universal love, yet Legalism pursued strict enforcement of laws by centralized control. The ancient Chinese ideologies developed governments during antiquity and continue to impact contemporary political philosophy today. The analysis demonstrates that such philosophical approaches provide useful knowledge, which enhances modern discourse about governance as well as ethical standards and leadership within authoritarian and meritocratic systems.",
     pages: "pp. 5-9",
+    keywords: "Galwan Valley clash, Line of Actual Control (LAC), Geopolitical dynamics, Confidence-building initiatives",
     category: "Social Sciences",
     fileName: "Anchal Gautam.pdf",
     fileSize: "819 KB",
+    pdfUrl: "/articles/02-anchal-gautam.pdf",
     views: 315,
     downloads: 24,
   },
   {
     id: 3,
-    title: "The Evolution of Family Structures in Contemporary Chinese Society: A Socio-Demographic Analysis",
-    authors: "Mr. Mohit Singh Research Scholar Department of Continuing Education & Extension, University of Delhi (DCEE, DU)",
+    title: "Reinterpreting Tradition: Gan Yang’s Intellectual Legacy and China’s Modernization Debate",
+    authors: "Ashish Giri, Faculty in Sri Venkateswara College, University of Delhi",
+    volume: "Volume 1",
+    issue: "Issue 1",
+    date: "November 2026",
+    status: "Published",
+    doi: "10.5281/imjsi.2026.01.03",
+    abstract: "The Chinese intellectual landscape recognizes Gan Yang as a prominent figure because of his dedication to reinterpreting traditional values through a modernized perspective. The author evaluates Gan Yang's intellectual heritage, specifically about China's ongoing discussion about modernization. Gan Yang maintains that modernization requires adopting elements from Confucianism combined with socialism and current trends into his “Triple Synthesis” concept. Gan Yang creates an alternative modernized society through his examination of Western politics and traditional Chinese heritage while promoting cultural preservation and national autonomy. This research study employs qualitative methodology to examine his principal works while examining the growth of his scholarly beliefs and their influence on current governance, economic development, and national identity fields. Research by Gan Yang demonstrates that his reinterpretation of traditional values defeats standard modernization concepts with a Chinese framework that supports the political and economic plans of the nation. The academic community and policy world have adopted his intellectual work, which demonstrates how traditional philosophies guide modern Chinese ideological development. Gan Yang takes a central position in modernization theory research because his intellectual contributions provide contemporary direction to Chinese development models that uphold national philosophical foundations.",
+    pages: "pp. 10-15",
+    keywords: "Gan Yang, Chinese tradition, modernization debate, intellectual legacy, political philosophy, Confucianism, modern China, cultural revival, reform discourse, Chinese thought",
+    category: "Social Sciences",
+    fileName: "Ashish Giri.pdf",
+    fileSize: "725 KB",
+    pdfUrl: "/articles/03-ashish-giri.pdf",
+    views: 420,
+    downloads: 32,
+  },
+  {
+    id: 4,
+    title: "The Dao of Governance: Laozi’s Political Philosophy and Its Contemporary Relevance",
+    authors: "Mr. Mohit, Assistant Professor in Satyawati College, University of Delhi",
     volume: "Volume 1",
     issue: "Issue 1",
     date: "November 2026",
     status: "Published",
     doi: "10.5281/imjsi.2026.01.04",
-    abstract: "This research investigates the structural transformations, intergenerational dynamics, and demographic transitions characterizing modern Chinese family systems amidst rapid urbanization and social policy reforms.",
-    pages: "pp. 1-4",
+    abstract: "The Dao De Jing by Laozi explains his political worldview using the core concepts of Dao (the Way), Wu Wei (non-interference), and De (virtue) for governing. Laozi takes a different approach from standard political theories because he supports an organic, minimalistic governance model under which leaders operate with humble, natural conduct while respecting the natural order. This paper explores Laozi's basic leadership principles as explained in his work Dao De Jing, where rulers exercise passive influence to create harmony rather than employ coercive methods. This paper understands Laozi's philosophy through modern political systems, sustainable governance, and diplomatically applicable approaches. Daoist principles back modern trends that advocate decentralization and promote sustainability while seeking minimal government regulations. The current use and constraints of Daoist governance practices emerge through examinations based on traditional political management experiences from the East and West. This paper asserts that Laozi's principles establish a necessary opposition to state control and bureaucratic complexity despite critics who link non-intervention to inefficiency and disorder. This study evaluates Laozi’s wisdom through modern governance systems to demonstrate how Daoist philosophy enables ethical leadership alongside sustainable progress.",
+    pages: "pp. 16-19",
+    keywords: "Gan Yang, Chinese tradition, modernization debate, intellectual legacy, political philosophy, Confucianism, modern China, cultural revival, reform discourse, Chinese thought",
     category: "Social Sciences",
-    fileName: "Mr. Mohit Singh.pdf",
-    fileSize: "510 KB",
-    views: 240,
-    downloads: 18,
+    fileName: "Mr. Mohit.pdf",
+    fileSize: "721 KB",
+    pdfUrl: "/articles/04-mr-mohit.pdf",
+    views: 210,
+    downloads: 15,
+  },
+  {
+    id: 5,
+    title: "Confucian AI: Can Machines Cultivate Virtues Like Loyalty (Zhong) and Filial Piety (Xiao)?",
+    authors: "Mukul Gaba, Research Scholar, Department of East Asian Studies, University of Delhi",
+    volume: "Volume 1",
+    issue: "Issue 1",
+    date: "November 2026",
+    status: "Published",
+    doi: "10.5281/imjsi.2026.01.05",
+    abstract: "This research examines whether AI systems could exhibit Confucian ethics through the demonstration of two virtues, namely loyalty (Zhong) and filial piety (Xiao). The assessment examines Confucian ethical philosophy together with AI system capabilities to evaluate machine potential in authentic virtue-based behavioural practice. This study merges Confucian scripture interpretation with machine moral conduct assessment through a combined research methodology. Present-day AI systems demonstrate the capacity to execute moral actions through programming, yet they do not possess the core elements of Confucian ethical virtues, which include intentionality and emotional understanding along with moral decision-making ability. The emotional nature of filial piety loyalty cannot be accomplished by modern AI systems since they lack ethical reasoning and self-consciousness abilities. AI is an effective tool for the value promotion of Confucian concepts as long as its functional limits are maintained. The study extends current knowledge in AI ethics discourse by exploring modern technological development and traditional philosophical intellectual traditions. The analysis generates various questions regarding both definitions of virtue and human agency and AI-based ethical decision-making, which establish frameworks for studying these concepts within modern technological development from a philosophical point of view.",
+    pages: "pp. 20-27",
+    keywords: "Confucian AI, machine ethics, loyalty (Zhong), filial piety (Xiao), virtue ethics, artificial intelligence, moral cultivation, Confucianism, ethical AI, human-machine relations",
+    category: "Social Sciences",
+    fileName: "Mukul Gaba.pdf",
+    fileSize: "890 KB",
+    pdfUrl: "/articles/05-mukul-gaba.pdf",
+    views: 195,
+    downloads: 14,
+  },
+  {
+    id: 6,
+    title: "Digital Justice: Examining the Impact of Technology on Legal Proceedings in India",
+    authors: "Rajat Pahuja, Ph.D. Research Scholar, Department of Law, Chaudhary Devi Lal University, Sirsa, India",
+    volume: "Volume 1",
+    issue: "Issue 1",
+    date: "November 2026",
+    status: "Published",
+    doi: "10.5281/imjsi.2026.01.06",
+    abstract: "The advent of digital technology has changed the landscape of legal proceedings, ushering in an era commonly referred to as \"digital justice\" this study examines the transformative effects of technology on the legal system in the Indian context. As technology becomes increasingly prevalent in every aspect of the legal system, from case management to court litigation and artificial intelligence in legal research, this study seeks to explore the implications, challenges and opportunities of this digital evolution brings about the right. (Jaya Prakash & Putchala, 2023) The literature review examines the historical development of digital justice globally and in India, shedding light on the integration of key technologies such as e-filing, virtual hearings, and artificial intelligence into legal analysis. By examining the current state of digital justice in India, this study provides nuanced understandings of technology adoption and effectiveness in legal processes. Ethical and legal considerations of the use of technology in the justice system form an important part of the research. The review examines in depth existing legal paradigms and emerging challenges, ensuring a thorough examination of the broader implications of digital transformation. Methodologically, the research employs a multifaceted approach, incorporating case studies, technological assessments, and an exploration of legal and ethical dimensions. The technological landscape in legal proceedings is dissected, with a focus on the impact of e-filing, case management systems, virtual hearings, and the integration of artificial intelligence in legal research and decision making. Challenges and opportunities arising from the digitalization of legal proceedings are systematically identified and categorized, providing valuable insights for legal practitioners, policymakers, and technologists. The study concludes with a comparative analysis of the state of digital justice in India against global practices, extracting lessons and best practices that can be adopted or adapted.",
+    pages: "pp. 28-32",
+    keywords: "digital justice, legal technology, Indian judiciary, legal proceedings, e-courts, technology and law, justice delivery, digital transformation, legal reforms India, tech-enabled justice",
+    category: "Social Sciences",
+    fileName: "Rajat Pahuja.pdf",
+    fileSize: "857 KB",
+    pdfUrl: "/articles/06-rajat-pahuja.pdf",
+    views: 185,
+    downloads: 12,
+  },
+  {
+    id: 7,
+    title: "The Dynamics of Cyber Law: Navigating Legal Challenges in the Digital Age",
+    authors: "Sukhmandeep Singh, Advocate in Delhi High Court, LL.B From faculty of Law, Delhi University",
+    volume: "Volume 1",
+    issue: "Issue 1",
+    date: "November 2026",
+    status: "Published",
+    doi: "10.5281/imjsi.2026.01.07",
+    abstract: "In an era defined by unprecedented technological progress, the legal landscape is grappling with the complexities of cyberspace, resulting in the dynamic cyber law. This review examines the \"Dynamics of Cyber Law: Navigating Legal Challenges in the Digital Age\" to open up the multifaceted relationship between law and technology. The abstract discusses the main findings of the study and highlights its objectives, methodology, and key findings. The digital age has brought about a paradigm shift in the way individuals, businesses and governments operate, increasingly relying on technology. As society becomes increasingly digitally connected, the need for electronic regulation appears as the key to maintaining regulatory equity, protecting rights and encouraging innovation is to provide comprehensive understanding, including accepting the important role it plays in the future of regulatory policy if they will be installed. (Hanna, 2018) The study begins by examining the historical development of cyber law, tracing its evolution in the global and Indian context. With an emphasis on rapid technological change, the study highlights the challenges of the digital age introduces, and emphasizes the subsequent need for adaptive regulatory systems. The literature review examines the current state of cyber law in India, finds existing frameworks, notable legal models and emerging trends. Through a case study the paper explores what cyber law really shows and sheds light on its effectiveness in dealing with contemporary challenges. The methodology section describes the research design detailing the methodology and methods used. Combining a mixture of qualitative and quantitative methods, the study seeks to provide a nuanced understanding of legal dynamics in the digital age. Legal policy and case study section spins electronic legal policy specifically in India, using contextual data to demonstrate usability and impact. Analysis of identified challenges is a priority, and information on privacy, cybercrime, and aggressive control is shared in. Providing practical solutions, the study aims to provide valuable insights for policymakers, legal practitioners and academics. The conclusion summarizes the main findings, highlights the implications of the research, and suggests avenues for future research. This study is a timely insight into the complex interplay of law and technology, and paves the way for an informed discourse on the challenges to shipping posed by the digital age.",
+    pages: "pp. 33-36",
+    keywords: "cyber law, digital age, legal challenges, internet law, data protection, cybersecurity, digital rights, cybercrime, information technology law, online regulation",
+    category: "Social Sciences",
+    fileName: "Sukhmandeep Singh.pdf",
+    fileSize: "769 KB",
+    pdfUrl: "/articles/07-sukhmandeep-singh.pdf",
+    views: 175,
+    downloads: 11,
+  },
+  {
+    id: 8,
+    title: "The Dynamics of Indian Nationalism: A Historical Analysis Age",
+    authors: "Geetanshu, M.A. in Political Science, Indira Gandhi National Open University, Delhi",
+    volume: "Volume 1",
+    issue: "Issue 1",
+    date: "November 2026",
+    status: "Published",
+    doi: "10.5281/imjsi.2026.01.08",
+    abstract: "This paper seeks to analyse the complex development of Indian nationalism and its profound impact on the course of history in the Indian subcontinent. The main objective is to unpack the many factors that shaped the nationalist movement, examining key ideologies, leaders, movements, regional changes and challenges faced during this transitional period. The historical context highlights the emergence of post-colonial Indian nationalism. By delving into the socio-political, economic and cultural conditions of difficult times, this study aims to provide nuanced understandings of the factors that trigger nationalist sentiments among different populations. The methodology employed encompasses a comprehensive review of existing literature on Indian nationalism, critically evaluating diverse perspectives and identifying gaps in the scholarship. Drawing upon primary sources, including speeches, manifestos, and archival materials, the research employs a chronological approach to trace the evolution of nationalist ideologies and movements. Through this analytical lens, the paper seeks to present a holistic and contextualized account of Indian nationalism. Key findings include an in-depth analysis of the ideological principles, the contribution of leading thinkers and the influence of major movements The role of leading leaders such as Mahatma Gandhi and Jawaharlal Nehru in shaping nationalist discourse is examined. Local dynamics, challenges and controversies within the movement are explored, shedding light on the diversity and complexity of the Indian nationalist experience.",
+    pages: "pp. 37-41",
+    keywords: "Indian nationalism, historical analysis, colonial India, independence movement, nationalist leaders, freedom struggle, British Raj, political ideology, socio-political movements, Indian identity",
+    category: "Social Sciences",
+    fileName: "Geetanshu.pdf",
+    fileSize: "626 KB",
+    pdfUrl: "/articles/08-geetanshu.pdf",
+    views: 165,
+    downloads: 10,
+  },
+  {
+    id: 9,
+    title: "Decline and Fall: Factors Contributing to the Downfall of the Mughal Empire",
+    authors: "Aastha Rani, Department of Philosophy, Daulat Ram College, University of Delhi",
+    volume: "Volume 1",
+    issue: "Issue 1",
+    date: "November 2026",
+    status: "Published",
+    doi: "10.5281/imjsi.2026.01.09",
+    abstract: "This paper examines in depth the complex factors that led to the collapse of the Mughal Empire, with the aim of better understanding the historical forces that led to its eventual collapse. Using a historical analytical framework that plays an important role in method adopted by organizing and using different methods of primary and secondary sources, this paper seeks to shed light on the complementary forces that weakened the once mighty Mughal Empire. The historical background brings the height of the Mughal Empire, showcases its cultural prosperity and political dominance under famous rulers like Akbar, Shah Jahan and then reveals the economic challenges plaguing the empire -Struggles, search for succession of crisis and power struggle, opening up the intermediate elements it destroyed political unity. Military expenditure section analyses the decline of Mughal military strength considering corruption, lack of modernization and local threats as contributing factors. Social and cultural dynamics are examined to understand changes in cultural support, lifestyle, the decline of internal unity and the influence of religious pressure on Mughal textiles under mankind. The paper also investigates external threats, including invasions by Persian and Afghan forces, and the geopolitical factors that heightened the empire's vulnerability. Highlighting the impact of European colonialism, particularly British influence, the research delves into trade imbalances, colonial policies, and the erosion of Mughal autonomy as pivotal factors in the empire's decline. In conclusion, this paper emphasizes the interconnected nature of these factors and underscores the importance of comprehending the decline of the Mughal Empire as a complex historical process. The findings of this research contribute to a nuanced understanding of South Asian history, offering insights into the lasting consequences of the Mughal Empire's decline on the region's socio-political landscape.",
+    pages: "pp. 42-46",
+    keywords: "Mughal Empire, decline, downfall factors, political instability, economic crisis, colonial expansion, military weakness, succession conflicts, regional powers, historical analysis, imperial collapse",
+    category: "Social Sciences",
+    fileName: "Aastha Rani.pdf",
+    fileSize: "721 KB",
+    pdfUrl: "/articles/09-aastha-rani.pdf",
+    views: 155,
+    downloads: 9,
   },
 ];
 
@@ -337,7 +457,7 @@ const initialIssues: IssueItem[] = [
     period: "November 2026",
     publicationDate: "2026-11-01",
     status: "Published",
-    articlesCount: 3,
+    articlesCount: 9,
     theme: "Inaugural Multidisciplinary Social Inquiry Issue",
   },
 ];
@@ -586,6 +706,7 @@ const normalizeEditorialMember = (item: EditorialMember): EditorialMember => {
 };
 
 const K_MEMBERS_MIGRATION_V2 = "manthan_migrated_v20261201_members_v3";
+const K_ARTICLES_MIGRATION_V4 = "manthan_migrated_v20261211_9articles_seq";
 
 function mergeNewBoardMembersOnce(list: EditorialMember[]): EditorialMember[] {
   const newEntries = initialMembers.filter((m) => m.id >= 9);
@@ -690,6 +811,7 @@ export function JournalDataProvider({ children }: { children: React.ReactNode })
   useEffect(() => {
     try {
       const needsMemberMigration = !localStorage.getItem(K_MEMBERS_MIGRATION_V2);
+      const needsArticlesMigration = !localStorage.getItem(K_ARTICLES_MIGRATION_V4);
       const s = localStorage.getItem(K_SETTINGS);
       if (s) {
         try {
@@ -716,33 +838,38 @@ export function JournalDataProvider({ children }: { children: React.ReactNode })
       const h = localStorage.getItem(K_HOMEPAGE);
       if (h) setHomepage(JSON.parse(h));
 
-      const art = localStorage.getItem(K_ARTICLES);
-      if (art !== null) {
-        try {
-          const parsed = JSON.parse(art);
-          if (Array.isArray(parsed) && parsed.length > 0) {
-            const sanitizedArt = parsed.map((a: ArticleItem) => {
-              if (a.date === "October 2026" || a.date === "August 2026") {
-                return { ...a, date: "November 2026" };
-              }
-              return a;
-            });
-            setArticles(sanitizedArt);
-            persistArticlesSafely(sanitizedArt);
-            getAllArticlePdfsFromIdb().then((pdfMap) => {
-              if (Object.keys(pdfMap).length > 0) {
-                setArticles((curr) => mergeHydratedPdfs(curr, pdfMap));
-              }
-            });
-          } else {
-            setArticles(initialArticlesList);
-          }
-        } catch {
-          setArticles(initialArticlesList);
-        }
-      } else {
+      if (needsArticlesMigration) {
         setArticles(initialArticlesList);
         persistArticlesSafely(initialArticlesList);
+      } else {
+        const art = localStorage.getItem(K_ARTICLES);
+        if (art !== null) {
+          try {
+            const parsed = JSON.parse(art);
+            if (Array.isArray(parsed) && parsed.length > 0) {
+              const sanitizedArt = parsed.map((a: ArticleItem) => {
+                if (a.date === "October 2026" || a.date === "August 2026") {
+                  return { ...a, date: "November 2026" };
+                }
+                return a;
+              });
+              setArticles(sanitizedArt);
+              persistArticlesSafely(sanitizedArt);
+              getAllArticlePdfsFromIdb().then((pdfMap) => {
+                if (Object.keys(pdfMap).length > 0) {
+                  setArticles((curr) => mergeHydratedPdfs(curr, pdfMap));
+                }
+              });
+            } else {
+              setArticles(initialArticlesList);
+            }
+          } catch {
+            setArticles(initialArticlesList);
+          }
+        } else {
+          setArticles(initialArticlesList);
+          persistArticlesSafely(initialArticlesList);
+        }
       }
 
       const iss = localStorage.getItem(K_ISSUES);
@@ -751,10 +878,14 @@ export function JournalDataProvider({ children }: { children: React.ReactNode })
           const parsedIss = JSON.parse(iss);
           if (Array.isArray(parsedIss) && parsedIss.length > 0) {
             const sanitizedIss = parsedIss.map((issue: IssueItem) => {
+              let updatedIssue = issue;
               if (issue.id === 1 && (issue.period?.toLowerCase().includes("october") || issue.period?.toLowerCase().includes("august"))) {
-                return { ...issue, period: "November 2026", publicationDate: "2026-11-01" };
+                updatedIssue = { ...updatedIssue, period: "November 2026", publicationDate: "2026-11-01" };
               }
-              return issue;
+              if (needsArticlesMigration && updatedIssue.id === 1) {
+                updatedIssue = { ...updatedIssue, articlesCount: initialArticlesList.length };
+              }
+              return updatedIssue;
             });
             setIssues(sanitizedIss);
             try { localStorage.setItem(K_ISSUES, JSON.stringify(sanitizedIss)); } catch {}
@@ -868,11 +999,27 @@ export function JournalDataProvider({ children }: { children: React.ReactNode })
               if (an) try { fullPayload.announcement = JSON.parse(an); } catch {}
               const hp = localStorage.getItem(K_HOMEPAGE);
               if (hp) try { fullPayload.homepage = JSON.parse(hp); } catch {}
-              if (hasLocalArticles) fullPayload.articles = localArticles;
               const is = localStorage.getItem(K_ISSUES);
               if (is) try { fullPayload.issues = JSON.parse(is); } catch {}
               const mem = localStorage.getItem(K_MEMBERS);
               if (mem) try { fullPayload.members = JSON.parse(mem); } catch {}
+              if (needsArticlesMigration) {
+                fullPayload.articles = initialArticlesList;
+                if (Array.isArray(fullPayload.issues)) {
+                  fullPayload.issues = fullPayload.issues.map((iss: IssueItem) =>
+                    iss.id === 1 ? { ...iss, articlesCount: initialArticlesList.length } : iss
+                  );
+                } else {
+                  fullPayload.issues = initialIssues;
+                }
+                fullPayload.timestamp = Date.now();
+                persistArticlesSafely(initialArticlesList);
+                safeSetStorage(K_ISSUES, JSON.stringify(fullPayload.issues));
+                safeSetStorage(K_VERSION, String(fullPayload.timestamp));
+                safeSetStorage(K_ARTICLES_MIGRATION_V4, "1");
+              } else if (hasLocalArticles) {
+                fullPayload.articles = localArticles;
+              }
               const con = localStorage.getItem(K_CONTACT);
               if (con) try { fullPayload.contact = JSON.parse(con); } catch {}
               const sb = localStorage.getItem(K_SIDEBAR);
@@ -896,7 +1043,25 @@ export function JournalDataProvider({ children }: { children: React.ReactNode })
               hasLocalArticles &&
               localArticles.length > (d.articles?.length || 0);
 
-            if (serverHasArticles && !isDefaultResetOverwrite) {
+            if (needsArticlesMigration && (!serverHasArticles || serverVersion < 1796986420878)) {
+              setArticles(initialArticlesList);
+              persistArticlesSafely(initialArticlesList);
+              safeSetStorage(K_ARTICLES_MIGRATION_V4, "1");
+              if (!serverHasArticles || d.articles.length < initialArticlesList.length) {
+                fetch("/api/journal-data", {
+                  method: "POST",
+                  headers: { "Content-Type": "application/json" },
+                  body: JSON.stringify({
+                    articles: initialArticlesList,
+                    issues: initialIssues,
+                    timestamp: Date.now(),
+                  }),
+                }).catch(() => {});
+              }
+            } else if (serverHasArticles && !isDefaultResetOverwrite) {
+              if (needsArticlesMigration) {
+                safeSetStorage(K_ARTICLES_MIGRATION_V4, "1");
+              }
               const sanitizedArt = d.articles.map((a: ArticleItem) => {
                 if (a.date === "October 2026" || a.date === "August 2026") {
                   return { ...a, date: "November 2026" };
