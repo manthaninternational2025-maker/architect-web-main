@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { useAdminAuth } from "@/context/AdminAuthContext";
 import { useJournalData } from "@/context/JournalDataContext";
 import { openArticlePdf, openSubmissionDocument, downloadSubmissionDocument } from "@/utils/pdfHelper";
+import { saveArticlePdfToIdb, getAllArticlePdfsFromIdb, deleteArticlePdfFromIdb } from "@/utils/pdfStorage";
 import { companyInfo } from "@/data/companyInfo";
 import { resources } from "@/data/resources";
 import {
@@ -131,6 +132,7 @@ export default function AdminPage() {
     deleteMessage,
     resetToDefaults,
     saveAllLive,
+    persistentCloud,
   } = useJournalData();
 
   // Local form states synced with persistent JournalDataContext
@@ -394,10 +396,46 @@ export default function AdminPage() {
     showToast("Attached document removed.");
   };
 
+  const uploadSingleArticlePdf = async (
+    articleId: number,
+    fileName: string,
+    fileData: string
+  ): Promise<string | undefined> => {
+    if (!fileData || !fileData.startsWith("data:")) return undefined;
+    await saveArticlePdfToIdb(articleId, fileData);
+    try {
+      const res = await fetch("/api/article-pdf", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          articleId,
+          fileName: fileName || `article-${articleId}.pdf`,
+          dataUrl: fileData,
+        }),
+      });
+      if (res.ok) {
+        const json = await res.json();
+        if (json?.pdfUrl) return json.pdfUrl;
+      }
+    } catch {}
+    return undefined;
+  };
+
   const handleAddArticle = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!newArticleForm.title || !newArticleForm.authors) return;
     const nextId = articlesList.length ? Math.max(...articlesList.map((p: any) => p.id || 0)) + 1 : 1;
+    let uploadedPdfUrl = newArticleForm.pdfUrl;
+    if (newArticleForm.fileData && newArticleForm.fileData.startsWith("data:")) {
+      showToast("Uploading article manuscript...");
+      const url = await uploadSingleArticlePdf(
+        nextId,
+        newArticleForm.fileName,
+        newArticleForm.fileData
+      );
+      if (url) uploadedPdfUrl = url;
+    }
+
     const newArt = {
       title: newArticleForm.title,
       authors: newArticleForm.authors,
@@ -413,14 +451,13 @@ export default function AdminPage() {
       fileName: newArticleForm.fileName,
       fileSize: newArticleForm.fileSize,
       fileData: newArticleForm.fileData,
-      pdfUrl: newArticleForm.pdfUrl,
+      pdfUrl: uploadedPdfUrl,
       id: nextId,
       views: 0,
       downloads: 0,
     };
-    addArticle(newArt);
     const updated = [newArt, ...articlesList];
-    await saveAllLive({ articles: updated });
+    const ok = await saveAllLive({ articles: updated });
     setNewArticleModal(false);
     setNewArticleForm({
       title: "",
@@ -439,17 +476,33 @@ export default function AdminPage() {
       fileData: "",
       pdfUrl: "",
     });
-    showToast("✅ Article published and live on website across all devices!");
+    if (ok) {
+      showToast("✅ Article published and live on website across all devices!");
+    } else {
+      showToast("⚠️ Saved in browser storage, but server sync failed. Please verify connection/backup.");
+    }
   };
 
   const handleSaveEditedArticle = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!editingArticle) return;
-    updateArticle(editingArticle);
-    const updated = articlesList.map((a: any) => a.id === editingArticle.id ? editingArticle : a);
-    await saveAllLive({ articles: updated });
+    let articleToSave = { ...editingArticle };
+    if (articleToSave.fileData && articleToSave.fileData.startsWith("data:")) {
+      const url = await uploadSingleArticlePdf(
+        articleToSave.id,
+        articleToSave.fileName || `article-${articleToSave.id}.pdf`,
+        articleToSave.fileData
+      );
+      if (url) articleToSave.pdfUrl = url;
+    }
+    const updated = articlesList.map((a: any) => a.id === articleToSave.id ? articleToSave : a);
+    const ok = await saveAllLive({ articles: updated });
     setEditingArticle(null);
-    showToast(`✅ Article #${editingArticle.id} updated and saved live!`);
+    if (ok) {
+      showToast(`✅ Article #${articleToSave.id} updated and saved live!`);
+    } else {
+      showToast(`⚠️ Article #${articleToSave.id} updated locally (server sync failed).`);
+    }
   };
 
   const moveArticle = async (fromIndex: number, toIndex: number) => {
@@ -457,7 +510,6 @@ export default function AdminPage() {
     const updated = [...articlesList];
     const [movedItem] = updated.splice(fromIndex, 1);
     updated.splice(toIndex, 0, movedItem);
-    reorderArticles(updated);
     await saveAllLive({ articles: updated });
     showToast(`Position updated (#${toIndex + 1}) live on website!`);
   };
@@ -1793,6 +1845,102 @@ export default function AdminPage() {
                 </div>
               </div>
 
+              {/* Storage Status & Backup Bar */}
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 p-3 rounded-lg border text-xs bg-slate-50 border-slate-200">
+                <div className="flex items-center gap-2">
+                  <span
+                    className={`w-2.5 h-2.5 rounded-full shrink-0 ${
+                      persistentCloud ? "bg-emerald-500" : "bg-amber-500"
+                    }`}
+                  />
+                  <span className="text-slate-700 font-medium">
+                    {persistentCloud
+                      ? "Cloud Storage Connected: Published articles & PDFs persist permanently across all deployments."
+                      : "Local + IndexedDB Safe Mode: Add GITHUB_TOKEN in Vercel Environment Variables for permanent cross-deploy cloud storage, or keep a JSON backup."}
+                  </span>
+                </div>
+                <div className="flex items-center gap-2 shrink-0">
+                  <button
+                    type="button"
+                    onClick={async () => {
+                      const pdfMap = await getAllArticlePdfsFromIdb();
+                      const hydrated = articlesList.map((art: any) =>
+                        !art.fileData && pdfMap[String(art.id)]
+                          ? { ...art, fileData: pdfMap[String(art.id)] }
+                          : art
+                      );
+                      const backup = {
+                        exportedAt: new Date().toISOString(),
+                        articles: hydrated,
+                        issues: issuesList,
+                        members: editorialMembers,
+                        settings: settingsForm,
+                        contact: contactState,
+                      };
+                      const blob = new Blob([JSON.stringify(backup, null, 2)], {
+                        type: "application/json",
+                      });
+                      const url = URL.createObjectURL(blob);
+                      const a = document.createElement("a");
+                      a.href = url;
+                      a.download = `manthan-articles-backup-${new Date().toISOString().slice(0, 10)}.json`;
+                      a.click();
+                      URL.revokeObjectURL(url);
+                      showToast("✅ Full articles backup downloaded!");
+                    }}
+                    className="px-2.5 py-1.5 bg-white border border-slate-300 hover:border-[#700070] text-slate-700 hover:text-[#700070] font-semibold rounded cursor-pointer transition-colors"
+                  >
+                    Export Backup (.json)
+                  </button>
+                  <label className="px-2.5 py-1.5 bg-white border border-purple-300 hover:bg-purple-50 text-[#700070] font-semibold rounded cursor-pointer transition-colors">
+                    <span>Restore Backup</span>
+                    <input
+                      type="file"
+                      accept=".json,application/json"
+                      className="hidden"
+                      onChange={async (e) => {
+                        const f = e.target.files?.[0];
+                        e.target.value = "";
+                        if (!f) return;
+                        try {
+                          const parsed = JSON.parse(await f.text());
+                          if (!Array.isArray(parsed.articles)) {
+                            showToast("Invalid backup file (missing articles).");
+                            return;
+                          }
+                          showToast("Restoring articles and PDFs...");
+                          const restoredArticles = [];
+                          for (const art of parsed.articles) {
+                            let nextArt = { ...art };
+                            if (nextArt.fileData && nextArt.fileData.startsWith("data:")) {
+                              const url = await uploadSingleArticlePdf(
+                                nextArt.id,
+                                nextArt.fileName || `article-${nextArt.id}.pdf`,
+                                nextArt.fileData
+                              );
+                              if (url) nextArt.pdfUrl = url;
+                            }
+                            restoredArticles.push(nextArt);
+                          }
+                          const ok = await saveAllLive({
+                            articles: restoredArticles,
+                            ...(Array.isArray(parsed.issues) ? { issues: parsed.issues } : {}),
+                            ...(Array.isArray(parsed.members) ? { members: parsed.members } : {}),
+                          });
+                          showToast(
+                            ok
+                              ? `✅ Restored ${restoredArticles.length} articles live!`
+                              : `⚠️ Restored ${restoredArticles.length} articles locally.`
+                          );
+                        } catch {
+                          showToast("Failed to read backup JSON file.");
+                        }
+                      }}
+                    />
+                  </label>
+                </div>
+              </div>
+
               {/* Search Bar */}
               <div className="relative">
                 <Search className="w-4 h-4 text-slate-400 absolute left-3 top-2.5" />
@@ -1900,8 +2048,8 @@ export default function AdminPage() {
                               type="button"
                               onClick={async () => {
                                 if (window.confirm(`Are you sure you want to delete article #${art.id}: "${art.title}"?`)) {
+                                  await deleteArticlePdfFromIdb(art.id);
                                   const updated = articlesList.filter((a: any) => a.id !== art.id);
-                                  deleteArticle(art.id);
                                   await saveAllLive({ articles: updated });
                                   showToast(`✅ Article #${art.id} deleted and saved live.`);
                                 }
@@ -2027,8 +2175,8 @@ export default function AdminPage() {
                                 type="button"
                                 onClick={async () => {
                                   if (window.confirm(`Are you sure you want to delete article #${art.id}: "${art.title}"?`)) {
+                                    await deleteArticlePdfFromIdb(art.id);
                                     const updated = articlesList.filter((a: any) => a.id !== art.id);
-                                    deleteArticle(art.id);
                                     await saveAllLive({ articles: updated });
                                     showToast(`✅ Article #${art.id} deleted and saved live.`);
                                   }

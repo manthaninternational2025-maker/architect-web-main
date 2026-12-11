@@ -3,6 +3,11 @@
 import React, { createContext, useContext, useState, useEffect } from "react";
 import { companyInfo as defaultCompanyInfo } from "@/data/companyInfo";
 import { resources as defaultResources } from "@/data/resources";
+import {
+  saveArticlePdfToIdb,
+  getAllArticlePdfsFromIdb,
+  deleteArticlePdfFromIdb,
+} from "@/utils/pdfStorage";
 
 // Types
 export interface JournalSettings {
@@ -211,6 +216,7 @@ interface JournalDataContextType {
   deleteMessage: (id: number) => void;
   resetToDefaults: () => Promise<void> | void;
   saveAllLive: (overrides?: Record<string, any>) => Promise<boolean>;
+  persistentCloud: boolean | null;
 }
 
 const JournalDataContext = createContext<JournalDataContextType | undefined>(undefined);
@@ -601,6 +607,46 @@ function mergeNewBoardMembersOnce(list: EditorialMember[]): EditorialMember[] {
   return result;
 }
 
+function safeSetStorage(key: string, value: string): boolean {
+  try {
+    localStorage.setItem(key, value);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+function stripHeavyArticleData(list: ArticleItem[]): ArticleItem[] {
+  return list.map((art) => {
+    if (art.fileData && art.fileData.length > 25_000) {
+      if (art.id) {
+        saveArticlePdfToIdb(art.id, art.fileData);
+      }
+      const { fileData: _omitted, ...rest } = art;
+      return rest;
+    }
+    return art;
+  });
+}
+
+function persistArticlesSafely(list: ArticleItem[]) {
+  const light = stripHeavyArticleData(list);
+  safeSetStorage(K_ARTICLES, JSON.stringify(light));
+}
+
+function mergeHydratedPdfs(
+  list: ArticleItem[],
+  pdfMap: Record<string, string>
+): ArticleItem[] {
+  if (!pdfMap || Object.keys(pdfMap).length === 0) return list;
+  return list.map((art) => {
+    if (!art.fileData && art.id && pdfMap[String(art.id)]) {
+      return { ...art, fileData: pdfMap[String(art.id)] };
+    }
+    return art;
+  });
+}
+
 export function JournalDataProvider({ children }: { children: React.ReactNode }) {
   const [settings, setSettings] = useState<JournalSettings>(initialSettings);
   const [announcement, setAnnouncement] = useState<AnnouncementData>(initialAnnouncement);
@@ -613,17 +659,28 @@ export function JournalDataProvider({ children }: { children: React.ReactNode })
   const [contact, setContact] = useState<ContactData>(initialContact);
   const [sidebarConfig, setSidebarConfig] = useState<SidebarConfigData>(initialSidebar);
   const [messages, setMessages] = useState<MessageItem[]>(initialMessages);
+  const [persistentCloud, setPersistentCloud] = useState<boolean | null>(null);
 
   // Background server synchronizer so changes on Mobile/PC/Tablet persist everywhere
   const syncToServer = (payload: Record<string, any>) => {
     try {
       if (typeof window !== "undefined") {
         const timestamp = Date.now();
-        try { localStorage.setItem(K_VERSION, String(timestamp)); } catch {}
+        safeSetStorage(K_VERSION, String(timestamp));
+        const cleanPayload: Record<string, any> = { ...payload, timestamp };
+        if (Array.isArray(cleanPayload.articles)) {
+          cleanPayload.articles = cleanPayload.articles.map((art: ArticleItem) => {
+            if (art.pdfUrl && art.fileData && art.fileData.length > 50_000) {
+              const { fileData: _omitted, ...rest } = art;
+              return rest;
+            }
+            return art;
+          });
+        }
         fetch("/api/journal-data", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ ...payload, timestamp }),
+          body: JSON.stringify(cleanPayload),
         }).catch(() => {});
       }
     } catch {}
@@ -671,7 +728,12 @@ export function JournalDataProvider({ children }: { children: React.ReactNode })
               return a;
             });
             setArticles(sanitizedArt);
-            try { localStorage.setItem(K_ARTICLES, JSON.stringify(sanitizedArt)); } catch {}
+            persistArticlesSafely(sanitizedArt);
+            getAllArticlePdfsFromIdb().then((pdfMap) => {
+              if (Object.keys(pdfMap).length > 0) {
+                setArticles((curr) => mergeHydratedPdfs(curr, pdfMap));
+              }
+            });
           } else {
             setArticles(initialArticlesList);
           }
@@ -680,7 +742,7 @@ export function JournalDataProvider({ children }: { children: React.ReactNode })
         }
       } else {
         setArticles(initialArticlesList);
-        try { localStorage.setItem(K_ARTICLES, JSON.stringify(initialArticlesList)); } catch {}
+        persistArticlesSafely(initialArticlesList);
       }
 
       const iss = localStorage.getItem(K_ISSUES);
@@ -772,6 +834,9 @@ export function JournalDataProvider({ children }: { children: React.ReactNode })
       })
         .then((res) => res.json())
         .then((json) => {
+          if (typeof json?.persistentCloud === "boolean") {
+            setPersistentCloud(json.persistentCloud);
+          }
           if (json.success && json.data) {
             const d = json.data;
             const localVersionStr = localStorage.getItem(K_VERSION);
@@ -819,27 +884,39 @@ export function JournalDataProvider({ children }: { children: React.ReactNode })
                 body: JSON.stringify(fullPayload),
               }).catch(() => {});
               if (needsMemberMigration) {
-                try { localStorage.setItem(K_MEMBERS_MIGRATION_V2, "1"); } catch {}
+                safeSetStorage(K_MEMBERS_MIGRATION_V2, "1");
               }
               return;
             }
 
-            // Server state adoption with sanitization against outdated legacy strings
-            if (d.articles && Array.isArray(d.articles) && d.articles.length > 0) {
+            // Server state adoption — protect against empty/default server reset (serverVersion === 0) overwriting extra local articles
+            const serverHasArticles = Array.isArray(d.articles) && d.articles.length > 0;
+            const isDefaultResetOverwrite =
+              serverVersion === 0 &&
+              hasLocalArticles &&
+              localArticles.length > (d.articles?.length || 0);
+
+            if (serverHasArticles && !isDefaultResetOverwrite) {
               const sanitizedArt = d.articles.map((a: ArticleItem) => {
                 if (a.date === "October 2026" || a.date === "August 2026") {
                   return { ...a, date: "November 2026" };
                 }
                 return a;
               });
-              setArticles(sanitizedArt);
-              try { localStorage.setItem(K_ARTICLES, JSON.stringify(sanitizedArt)); } catch {}
+              getAllArticlePdfsFromIdb().then((pdfMap) => {
+                const hydrated = mergeHydratedPdfs(sanitizedArt, pdfMap);
+                setArticles(hydrated);
+                persistArticlesSafely(hydrated);
+              });
             } else if (hasLocalArticles) {
-              setArticles(localArticles);
+              getAllArticlePdfsFromIdb().then((pdfMap) => {
+                const hydrated = mergeHydratedPdfs(localArticles, pdfMap);
+                setArticles(hydrated);
+              });
               fetch("/api/journal-data", {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ articles: localArticles, timestamp: Date.now() }),
+                body: JSON.stringify({ articles: stripHeavyArticleData(localArticles), timestamp: Date.now() }),
               }).catch(() => {});
             }
 
@@ -981,9 +1058,7 @@ export function JournalDataProvider({ children }: { children: React.ReactNode })
         downloads: 0,
       };
       const updated = [newItem, ...prev];
-      try {
-        localStorage.setItem(K_ARTICLES, JSON.stringify(updated));
-      } catch {}
+      persistArticlesSafely(updated);
       syncToServer({ articles: updated });
       return updated;
     });
@@ -992,21 +1067,18 @@ export function JournalDataProvider({ children }: { children: React.ReactNode })
   const updateArticle = (art: ArticleItem) => {
     setArticles((prev) => {
       const updated = prev.map((p) => (p.id === art.id ? art : p));
-      try {
-        localStorage.setItem(K_ARTICLES, JSON.stringify(updated));
-      } catch {}
+      persistArticlesSafely(updated);
       syncToServer({ articles: updated });
       return updated;
     });
   };
 
   const deleteArticle = (id: number) => {
+    deleteArticlePdfFromIdb(id);
     setArticles((prev) => {
       const updated = prev.filter((p) => p.id !== id);
-      try {
-        localStorage.setItem(K_ARTICLES, JSON.stringify(updated));
-        localStorage.setItem(K_VERSION, String(Date.now()));
-      } catch {}
+      persistArticlesSafely(updated);
+      safeSetStorage(K_VERSION, String(Date.now()));
       syncToServer({ articles: updated });
       return updated;
     });
@@ -1014,10 +1086,8 @@ export function JournalDataProvider({ children }: { children: React.ReactNode })
 
   const reorderArticles = (newArticles: ArticleItem[]) => {
     setArticles(newArticles);
-    try {
-      localStorage.setItem(K_ARTICLES, JSON.stringify(newArticles));
-      localStorage.setItem(K_VERSION, String(Date.now()));
-    } catch {}
+    persistArticlesSafely(newArticles);
+    safeSetStorage(K_VERSION, String(Date.now()));
     syncToServer({ articles: newArticles });
   };
 
@@ -1256,26 +1326,46 @@ export function JournalDataProvider({ children }: { children: React.ReactNode })
       if (overrides.sidebarConfig !== undefined) setSidebarConfig(overrides.sidebarConfig);
       if (overrides.messages !== undefined) setMessages(overrides.messages);
     }
-    try {
-      localStorage.setItem(K_SETTINGS, JSON.stringify(fullPayload.settings));
-      localStorage.setItem(K_ANNOUNCE, JSON.stringify(fullPayload.announcement));
-      localStorage.setItem(K_HOMEPAGE, JSON.stringify(fullPayload.homepage));
-      localStorage.setItem(K_ARTICLES, JSON.stringify(fullPayload.articles));
-      localStorage.setItem(K_ISSUES, JSON.stringify(fullPayload.issues));
-      localStorage.setItem(K_MEMBERS, JSON.stringify(fullPayload.members));
-      localStorage.setItem(K_INSTRUCT, JSON.stringify(fullPayload.instructions));
-      localStorage.setItem(K_ETHICS, JSON.stringify(fullPayload.ethics));
-      localStorage.setItem(K_CONTACT, JSON.stringify(fullPayload.contact));
-      localStorage.setItem(K_SIDEBAR, JSON.stringify(fullPayload.sidebarConfig));
-      localStorage.setItem(K_MESSAGES, JSON.stringify(fullPayload.messages));
-      localStorage.setItem(K_VERSION, String(timestamp));
-    } catch {}
+    safeSetStorage(K_SETTINGS, JSON.stringify(fullPayload.settings));
+    safeSetStorage(K_ANNOUNCE, JSON.stringify(fullPayload.announcement));
+    safeSetStorage(K_HOMEPAGE, JSON.stringify(fullPayload.homepage));
+    persistArticlesSafely(fullPayload.articles);
+    safeSetStorage(K_ISSUES, JSON.stringify(fullPayload.issues));
+    safeSetStorage(K_MEMBERS, JSON.stringify(fullPayload.members));
+    safeSetStorage(K_INSTRUCT, JSON.stringify(fullPayload.instructions));
+    safeSetStorage(K_ETHICS, JSON.stringify(fullPayload.ethics));
+    safeSetStorage(K_CONTACT, JSON.stringify(fullPayload.contact));
+    safeSetStorage(K_SIDEBAR, JSON.stringify(fullPayload.sidebarConfig));
+    safeSetStorage(K_MESSAGES, JSON.stringify(fullPayload.messages));
+    safeSetStorage(K_VERSION, String(timestamp));
+
+    const networkPayload = {
+      ...fullPayload,
+      articles: Array.isArray(fullPayload.articles)
+        ? fullPayload.articles.map((art: ArticleItem) => {
+            if (art.pdfUrl && art.fileData && art.fileData.length > 50_000) {
+              const { fileData: _omitted, ...rest } = art;
+              return rest;
+            }
+            return art;
+          })
+        : fullPayload.articles,
+    };
+
     try {
       const res = await fetch("/api/journal-data", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(fullPayload),
+        body: JSON.stringify(networkPayload),
       });
+      if (res.ok) {
+        try {
+          const json = await res.json();
+          if (typeof json?.persistentCloud === "boolean") {
+            setPersistentCloud(json.persistentCloud);
+          }
+        } catch {}
+      }
       return res.ok;
     } catch {
       return false;
@@ -1319,6 +1409,7 @@ export function JournalDataProvider({ children }: { children: React.ReactNode })
         deleteMessage,
         resetToDefaults,
         saveAllLive,
+        persistentCloud,
       }}
     >
       {children}

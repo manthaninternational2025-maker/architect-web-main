@@ -229,11 +229,15 @@ export function getArticlePdfBlobUrl(
       article.pdfUrl.startsWith("https://") ||
       article.pdfUrl.startsWith("/"))
   ) {
+    const lowerName = (article.fileName || "").toLowerCase();
+    const isDocx = lowerName.endsWith(".docx") || lowerName.endsWith(".doc");
     return {
       url: article.pdfUrl,
       isBlob: false,
-      mimeType: "application/pdf",
-      isDocx: false,
+      mimeType: isDocx
+        ? "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+        : "application/pdf",
+      isDocx,
     };
   }
 

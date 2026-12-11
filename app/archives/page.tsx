@@ -72,7 +72,10 @@ export default function ArchivesPage() {
                           a.status === "Published" &&
                           (!a.volume ||
                             a.volume.toLowerCase().trim() ===
-                              iss.volume.toLowerCase().trim())
+                              iss.volume.toLowerCase().trim()) &&
+                          (!a.issue ||
+                            a.issue.toLowerCase().trim() ===
+                              iss.issue.toLowerCase().trim())
                       )
                       .map((art) => (
                         <div
